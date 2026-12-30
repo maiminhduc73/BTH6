@@ -1,35 +1,38 @@
 #include <iostream>
 
-using namespace std; 
+using namespace std;
 using ll = long long;
 
-const int MAX = 100005; 
-ll a[MAX] , b[MAX] ;
-void nhapMang(ll a[], int n); 
+const int MAX = 100005;
+ll a[MAX], b[MAX];
+
+void nhapMang(ll a[], int n);
 void xuatMang(ll b[], int n);
-int tichDoan(ll a[], int n , int k);
+void tichHaiPhia(ll a[], ll b[], int n);
 
 int main() {
-	int n; 
-	cin >> n; 
-	nhapMang(a, n); 
-	for (int i = 1; i <= n; i++) {
-		b[i] = tichDoan(a, n, a[i])/a[i];
-	}
-	xuatMang(b, n); 
-}
-
-int tichDoan(ll a[], int n, int k) {
-	k = 1;
-	for (int i = 1; i <= n; i++) {
-		if (a[i] == k) i++;
-		k *= a[i];
-	}
-	return k;
+    int n;
+    cin >> n;
+    nhapMang(a, n);
+    tichHaiPhia(a, b, n);
+    xuatMang(b, n);
+    return 0;
 }
 void nhapMang(ll a[], int n) {
-	for (int i = 1; i <= n; i++) cin >> a[i]; 
+    for (int i = 0; i < n; i++) cin >> a[i];
+}
+void tichHaiPhia(ll a[], ll b[], int n) {
+    ll tienTo = 1;
+    for (int i = 0; i < n; i++) {
+        b[i] = tienTo;
+        tienTo *= a[i];
+    }
+    ll hauTo = 1;
+    for (int i = n - 1; i >= 0; i--) {
+        b[i] *= hauTo;
+        hauTo *= a[i];
+    }
 }
 void xuatMang(ll b[], int n) {
-	for (int i = 1; i <= n; i++) cout << b[i] << " ";
+    for (int i = 0; i < n; i++) cout << b[i] << " ";
 }

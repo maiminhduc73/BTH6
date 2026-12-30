@@ -4,24 +4,22 @@ using namespace std;
 using ll = long long;
 
 const int MAX = 100005;
-ll a[MAX]; 
+ll a[MAX];
 void nhapMang(ll a[], int n);
 
 int main() {
-	int n , k; 
+	ll n, k;
 	cin >> n >> k;
-	nhapMang(a, n); 
-	int j = 0 , i= 0 , dem = 0; 
-	while (i != n-1 ) {
+	nhapMang(a, n);
+	int i = 0, j = n - 1, dem = 0;
+	while (i < j) {
 		if (a[i] + a[j] == k) {
 			dem++;
-			j++;
-		}
-		else j++;
-		if (j == n - 1) {
-			j=i; 
 			i++;
+			j--;
 		}
+		else if (a[i] + a[j] < k)i++;
+		else j--;
 	}
 	cout << dem;
 	return 0;

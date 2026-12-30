@@ -13,7 +13,8 @@ int main() {
 	cin >> n;
 	nhapMang(a, n);
 	int n1 = xoaPhanTuTrung(a, n); 
-	for (int i = 0; i < n1; i++) cout << a[i] << " "; 
+	cout << n1 << " "; 
+	for (int i = 0; i < n1; i++) cout << a[i] << endl; 
 	return 0;
 }
 void nhapMang(ll a[], int n) {
@@ -21,7 +22,6 @@ void nhapMang(ll a[], int n) {
 }
 int xoaPhanTuTrung(ll a[], int n) {
 	if (n == 0 || n == 1) return n; 
-	
 	int j = 0; 
 	for (int i = 1; i < n; i++) {
 		if (a[i] != a[j]) {
